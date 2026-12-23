@@ -193,5 +193,22 @@ const MAQ = (() => {
     cil(g, .1, .1, M.acero, .25, .05, 1.05); cil(g, .1, .1, M.rojo, .55, .05, 1.15); cil(g, .07, .22, M.acero, .85, .11, 1.1);
     g.tick = () => { }; g.foto = 5; return g;
   }
-  return { laser, plegadora, guillotina, compresor, soldadora, grabadora, accesorios, estudio, M };
+  function impresora() {
+    const g = new T.Group();
+    box(g, 2.7, .75, 2.3, M.blanco, 0, .5); box(g, 2.74, .1, 2.34, M.rojo, 0, .82); box(g, 2.5, .12, 2.1, M.oscuro, 0, .07);
+    for (const x of [-1.25, 1.25]) for (const z of [-1.05, 1.05]) box(g, .2, 2.5, .2, M.blanco, x, 2.05, z);
+    box(g, 2.7, .42, 2.3, M.blanco, 0, 3.4); box(g, 2.74, .09, 2.34, M.rojo, 0, 3.22);
+    box(g, 2.35, 2.3, .06, M.oscuro, 0, 2.05, -1.1); box(g, .06, 2.3, 1.95, M.oscuro, -1.28, 2.05, 0);
+    box(g, .8, .42, .04, M.oscuro, .75, .5, 1.16); box(g, .66, .3, .03, M.pant, .75, .51, 1.18); rejilla(g, .9, .32, -.7, .48, 1.16, 5);
+    box(g, 1.9, .1, 1.6, M.acero, 0, .98, 0); box(g, 1.7, .04, 1.4, M.negro, 0, 1.05, 0);
+    for (const x of [-1.02, 1.02]) cil(g, .045, 2.2, M.acero, x, 2.1, -.85);
+    // pieza que crece capa por capa
+    const N = 34, capas = []; for (let i = 0; i < N; i++) { const k = i / N, w = .8 - .3 * Math.sin(k * Math.PI), c = box(g, w, .042, w, M.rojo, 0, 1.1 + i * .038, 0); c.rotation.y = k * 1.5; capas.push(c); }
+    const y = new T.Group(); g.add(y); box(y, 2.15, .13, .14, M.acero, 0, .5, -.32); for (const x of [-1.02, 1.02]) box(y, .22, .26, .7, M.oscuro, x, .5, -.55);
+    const c = new T.Group(); y.add(c); box(c, .36, .46, .34, M.oscuro, 0, .5, -.05); box(c, .37, .08, .35, M.rojo, 0, .62, -.05); cil(c, .1, .16, M.acero, 0, .2, 0, 'y', .1); cil(c, .02, .12, M.acero, 0, .07, 0, 'y', .08);
+    cil(g, .5, .08, M.oscuro, 1.52, 2.2, -.1, 'x'); cil(g, .36, .22, M.rojo, 1.64, 2.2, -.1, 'x'); cil(g, .5, .08, M.oscuro, 1.78, 2.2, -.1, 'x');
+    g.tick = t => { const n = Math.min(N, Math.floor((t * 2.2) % (N + 6)) + 1); capas.forEach((q, i) => q.visible = i < n); y.position.y = 1.1 + n * .038; c.position.x = Math.sin(t * 5) * .3; c.position.z = Math.cos(t * 5) * .06; };
+    g.foto = 5.2; return g;
+  }
+  return { impresora, laser, plegadora, guillotina, compresor, soldadora, grabadora, accesorios, estudio, M };
 })();

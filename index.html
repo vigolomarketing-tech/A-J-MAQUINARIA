@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A&amp;J Maquinaria</title>
-<meta name="claude:search" content="Web de una empresa que intermedia en compra y venta de maquinaria industrial. Tiene una escena 3D con máquinas en movimiento, catálogo por categoría, formulario para ofrecer una máquina usada, verificación técnica, servicios y contacto por WhatsApp. Colores petróleo y cobre con degradés suaves y tarjetas redondeadas. Sirve como catálogo, tarjeta digital y landing industrial.">
+<meta name="claude:search" content="Web de una empresa que intermedia en compra y venta de maquinaria industrial. Tiene una escena 3D con máquinas en movimiento, catálogo por categoría, presentación de la empresa, formulario para ofrecer una máquina usada, verificación técnica, servicios y contacto por WhatsApp. Colores petróleo y cobre con degradés suaves y tarjetas redondeadas. Sirve como catálogo, tarjeta digital y landing industrial.">
 <meta name="description" content="Compra, venta y verificación técnica de maquinaria industrial nueva y usada.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
@@ -41,7 +41,7 @@ nav{display:flex;gap:4px}nav a{text-decoration:none;font-weight:500;font-size:16
 .marcas{position:absolute;left:max(5vw,20px,calc(50% - 600px));bottom:36px;display:flex;gap:8px}.marcas i{width:10px;height:10px;border-radius:5px;background:#ffffff4d;transition:width .35s,background .35s}.marcas i.on{width:38px;background:var(--cobre)}
 @media(max-width:760px){.paso{top:100px}.paso p{font-size:17px;margin:14px 0 22px}.fija{background:radial-gradient(95% 40% at 50% 66%,#3a8791 0,#20646f 45%,transparent 100%),linear-gradient(170deg,#103f4a,#0b2c35)}}
 </style>
-<header id="cab"><a href="#inicio"><b data-n></b></a><nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#vender">Vender</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
+<header id="cab"><a href="#inicio"><b data-n></b></a><nav aria-label="Secciones"><a href="#nosotros">Nosotros</a><a href="#catalogo">Catálogo</a><a href="#vender">Vender</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 
 <main>
 <section id="inicio">
@@ -56,6 +56,26 @@ nav{display:flex;gap:4px}nav a{text-decoration:none;font-weight:500;font-size:16
 </section>
 
 <style>
+#nosotros{background:linear-gradient(180deg,#fff,var(--arena))}
+#nosotros>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,100px);align-items:center}
+#nosotros .fig{border-radius:calc(var(--r) + 8px);background:radial-gradient(70% 55% at 50% 52%,#3a8791,transparent),linear-gradient(160deg,#1b5f6b,#0b2c35);overflow:hidden}
+#nosotros .fig img{width:100%;height:auto}
+.carta p{margin-top:20px;font-size:18px;color:#35505a;max-width:56ch}.carta h2{margin-bottom:30px}
+.carta .firma{margin-top:32px;font:700 24px "Red Hat Display",Arial,sans-serif;color:var(--petroleo);letter-spacing:-.01em}
+@media(max-width:800px){#nosotros>div{grid-template-columns:minmax(0,1fr)}.carta p{font-size:17px}}
+</style>
+<section class="b" id="nosotros"><div>
+  <div class="fig"><img src="img/impresora.webp" width="800" height="800" loading="lazy" alt="Impresora 3D industrial fabricando una pieza"></div>
+  <div class="carta">
+    <h2>Unimos a quien vende con quien necesita</h2>
+    <p>Somos A&amp;J Maquinaria. Trabajamos con metalúrgicas, fábricas y talleres que quieren comprar, renovar o vender sus equipos.</p>
+    <p>Primero entendemos qué produce tu empresa. Después buscamos la máquina, hablamos con el proveedor y te acompañamos hasta cerrar la operación.</p>
+    <p>Queremos que nos llames cuando compres, cuando vendas y cuando algo necesite un técnico.</p>
+    <p class="firma">A&amp;J Maquinaria</p>
+  </div>
+</div></section>
+
+<style>
 #grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 #grilla a{border-radius:var(--r);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(165deg,#f3f7f7,#dbe7e8);transition:transform .35s,box-shadow .35s}
 #grilla a:nth-child(3n+2){background:linear-gradient(165deg,#faf6f1,#eee2d5)}
@@ -65,10 +85,10 @@ nav{display:flex;gap:4px}nav a{text-decoration:none;font-weight:500;font-size:16
 #grilla a:hover{transform:translateY(-5px);box-shadow:var(--sombra)}#grilla a:hover img{transform:scale(1.04)}
 #grilla a:first-child{grid-area:span 2/span 2;background:radial-gradient(80% 60% at 50% 45%,#3a8791,transparent),linear-gradient(165deg,#1b5f6b,#0f3f4a);color:#fff}
 #grilla a:first-child img{flex:1;height:0}#grilla a:first-child div{padding:0 34px 36px}#grilla a:first-child h3{font-size:clamp(24px,3vw,34px)}#grilla a:first-child p{color:#dbe8ea;font-size:17px}
-#grilla a.otra{grid-column:span 2;justify-content:flex-end;background:linear-gradient(150deg,#f6b083,#ec8a4f);color:var(--hondo)}#grilla .otra p{color:var(--hondo);font-size:17px}#grilla .otra h3{font-size:clamp(24px,3vw,34px)}#grilla .otra div{padding:34px}
+#grilla a.otra{justify-content:flex-end;background:linear-gradient(150deg,#f6b083,#ec8a4f);color:var(--hondo)}#grilla .otra p{color:var(--hondo)}#grilla .otra h3{font-size:clamp(22px,2.4vw,30px)}#grilla .otra div{padding:0 24px 28px}
 .nota{font-size:14px;color:var(--suave)}#catalogo .nota{margin-top:26px}
 @media(max-width:900px){#grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#grilla a:first-child{grid-area:auto/span 2}#grilla a:first-child img{flex:none;height:auto;aspect-ratio:1.25;object-fit:cover}}
-@media(max-width:480px){#grilla div{padding:0 16px 20px}#grilla h3{font-size:17px}#grilla p{font-size:14px}#grilla a:first-child div{padding:0 24px 28px}#grilla .otra div{padding:30px 24px}:root{--r:22px}}
+@media(max-width:480px){#grilla div{padding:0 16px 20px}#grilla h3{font-size:17px}#grilla p{font-size:14px}#grilla a:first-child div{padding:0 24px 28px}#grilla .otra div{padding:0 16px 20px}:root{--r:22px}}
 </style>
 <section class="b" id="catalogo">
   <div class="cab"><h2>Catálogo</h2><p>Tocá una máquina y pedí tu cotización por WhatsApp.</p></div>
@@ -128,25 +148,6 @@ form .btn{background:var(--petroleo);color:#fff}form .btn:hover{background:#1b68
 </section>
 
 <style>
-#parque{padding-top:0}
-#parque>div{border-radius:calc(var(--r) + 8px);padding:clamp(40px,7vw,96px) clamp(24px,6vw,84px);color:#fff;background:radial-gradient(60% 90% at 90% 0,#2f7883,transparent),linear-gradient(150deg,#14505c,#0b2c35)}
-#parque .in{font-size:20px;line-height:1.5;margin-top:22px;max-width:50ch;color:#dbe8ea}
-#parque ul{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
-#parque li{border-top:2px solid #ffffff3d;padding-top:24px}#parque li h3{font-size:26px;color:#ffc19b}#parque li p{margin-top:10px;color:#dbe8ea}
-@media(max-width:800px){#parque ul{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="b" id="parque"><div>
-  <h2>Propuesta para el Parque Industrial de Burzaco</h2>
-  <p class="in">Que las empresas del parque se compren, se vendan y se resuelvan entre ellas, con alguien que se ocupe de conectarlas.</p>
-  <ul>
-    <li><h3>Relevar</h3><p>Visitamos cada empresa y anotamos qué máquina necesita y cuál tiene sin uso.</p></li>
-    <li><h3>Conectar</h3><p>Armamos una cartera y la ofrecemos primero dentro del parque.</p></li>
-    <li><h3>Sostener</h3><p>Verificación, instalación y mantenimiento con técnicos del rubro.</p></li>
-  </ul>
-  <a class="btn" data-w="Hola, soy de una empresa del Parque Industrial de Burzaco y quiero coordinar una visita.">Coordinar una visita</a>
-</div></section>
-
-<style>
 #contacto{background:linear-gradient(180deg,#fff,var(--arena))}
 #contacto>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
 #contacto h2{font-size:clamp(36px,6vw,68px)}
@@ -176,7 +177,6 @@ footer div{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 32p
   $$('[data-n]').forEach(e => e.textContent = CONFIG.nombre);
   $$('[data-w]').forEach(e => e.href = wa(e.dataset.w));
   $('#tel').textContent = CONFIG.whatsappVisible; $('#zona').textContent = CONFIG.zona;
-  if (!CONFIG.mostrarParque) $('#parque').remove();
   $('#grilla').innerHTML = CONFIG.catalogo.map(c => `<a href="${wa(`Hola, quiero cotizar: ${c.nombre}.\nMis datos (${c.cotizar}): `)}"><img src="${c.foto || `img/${c.id}.webp`}" width="800" height="800" loading="lazy" alt="${c.nombre}"><div><h3>${c.nombre}</h3><p>${c.uso}</p></div></a>`).join('')
     + `<a class="otra" href="${wa('Hola, busco una máquina que no está en el catálogo: ')}"><div><h3>¿Buscás otra?</h3><p>Decinos cuál y la rastreamos.</p></div></a>`;
   const ICONOS = [

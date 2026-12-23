@@ -7,9 +7,6 @@ const CONFIG = {
   whatsappVisible: "11 2807-4105",
   zona: "Zona sur, Buenos Aires",
 
-  // Sección con la propuesta para el parque. false = no se muestra.
-  mostrarParque: true,
-
   // foto: se puede reemplazar por la foto real de la máquina
   catalogo: [
     { id: "laser", nombre: "Pantógrafos láser", uso: "Corte de chapa con precisión", cotizar: "material, espesor y medida de chapa" },
@@ -17,6 +14,7 @@ const CONFIG = {
     { id: "guillotina", nombre: "Guillotinas CNC", uso: "Corte recto de chapa", cotizar: "largo de corte y espesor máximo" },
     { id: "soldadora", nombre: "Soldadoras láser", uso: "Costura fina y rápida", cotizar: "material y espesor a soldar" },
     { id: "grabadora", nombre: "Grabadoras láser", uso: "Marcado de piezas y series", cotizar: "material y tamaño de la pieza" },
+    { id: "impresora", nombre: "Impresoras 3D", uso: "Prototipos y piezas a medida", cotizar: "material y tamaño máximo de pieza" },
     { id: "compresor", nombre: "Compresores industriales", uso: "Aire para toda la planta", cotizar: "caudal, presión y horas de uso" },
     { id: "accesorios", nombre: "Accesorios e insumos", uso: "Extracción, filtros, aceites, repuestos", cotizar: "máquina y repuesto que necesitás" }
   ],
