@@ -3,14 +3,31 @@ const MAQ = (() => {
   const T = THREE;
   const m = (c, r = .55, k = .15, e) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: k, ...(e ? { emissive: e } : {}) });
   const M = {
-    blanco: m(0xf3f2ef), gris: m(0xb9bbbc, .5, .3), oscuro: m(0x222428, .6, .2), negro: m(0x101113, .7, .1),
-    acero: m(0xd3d7d9, .28, .55), rojo: m(0xd4290f, .5, .1), pant: m(0x0d1a1f, .3, .1, 0x1d5a66), luz: new T.MeshBasicMaterial({ color: 0xffffff }),
+    blanco: m(0xf4f6f5, .38, .05), gris: m(0xaab6b9, .4, .45), oscuro: m(0x24363d, .42, .3), negro: m(0x101b20, .6, .2),
+    acero: m(0xd5dcde, .24, .85), rojo: m(0xe2703a, .4, .1), pant: m(0x0b2229, .15, .2, 0x2a8c97), luz: new T.MeshBasicMaterial({ color: 0xffffff }),
     haz: new T.MeshBasicMaterial({ color: 0xfff1c9 }), chispa: new T.PointsMaterial({ color: 0xffe2a0, size: .07, transparent: true, depthWrite: false })
   };
   // los colores están en sRGB; se pasan a lineal para que se vean como en la web
   Object.values(M).forEach(x => { x.color.convertSRGBToLinear(); x.emissive && x.emissive.convertSRGBToLinear(); });
+  // caja con cantos redondeados (las piezas muy finas quedan rectas)
+  const caja = (w, h, d) => {
+    const min = Math.min(w, h, d); if (min < .1) return new T.BoxGeometry(w, h, d);
+    const r = Math.min(.1, min * .32), n = 7, g = new T.BoxGeometry(1, 1, 1, n, n, n).toNonIndexed(), p = g.attributes.position, q = g.attributes.normal, v = new T.Vector3(), s = new T.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i); s.set(Math.sign(v.x), Math.sign(v.y), Math.sign(v.z)); v.addScaledVector(s, -.5 / n).normalize();
+      p.setXYZ(i, s.x * (w / 2 - r) + v.x * r, s.y * (h / 2 - r) + v.y * r, s.z * (d / 2 - r) + v.z * r); q.setXYZ(i, v.x, v.y, v.z);
+    }
+    return g;
+  };
+  // estudio de luz: da los reflejos suaves sobre el metal y la pintura
+  const estudio = r => {
+    const s = new T.Scene(), p = (w, h, d, x, y, z, k) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: new T.Color(k, k, k) })); o.position.set(x, y, z); s.add(o); };
+    s.add(new T.Mesh(new T.SphereGeometry(30, 24, 16), new T.MeshBasicMaterial({ color: new T.Color(.34, .4, .42), side: T.BackSide })));
+    p(16, .5, 9, 0, 14, 2, 5); p(.5, 9, 12, -16, 5, 3, 3); p(.5, 7, 5, 16, 4, 6, 1.8); p(10, 5, .5, 2, 4, 18, 1.2); p(50, .5, 50, 0, -9, 0, .16);
+    const g = new T.PMREMGenerator(r), e = g.fromScene(s, .035).texture; g.dispose(); return e;
+  };
   const box = (p, w, h, d, mat, x = 0, y = 0, z = 0) => {
-    const o = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+    const o = new T.Mesh(caja(w, h, d), mat);
     o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o;
   };
   const cil = (p, r, h, mat, x, y, z, eje, r2 = r) => {
@@ -176,5 +193,5 @@ const MAQ = (() => {
     cil(g, .1, .1, M.acero, .25, .05, 1.05); cil(g, .1, .1, M.rojo, .55, .05, 1.15); cil(g, .07, .22, M.acero, .85, .11, 1.1);
     g.tick = () => { }; g.foto = 5; return g;
   }
-  return { laser, plegadora, guillotina, compresor, soldadora, grabadora, accesorios, M };
+  return { laser, plegadora, guillotina, compresor, soldadora, grabadora, accesorios, estudio, M };
 })();
