@@ -2,9 +2,9 @@
 const CONFIG = {
   // Nombre del negocio
   nombre: "A&J Maquinaria",
-  // PROVISORIO: número de contacto (54 + 9 + área + número, sin signos)
-  whatsapp: "5491128074105",
-  whatsappVisible: "11 2807-4105",
+  // Número de contacto (54 + 9 + área + número, sin signos)
+  whatsapp: "5491126961455",
+  whatsappVisible: "11 2696-1455",
   zona: "Zona sur, Buenos Aires",
 
   // foto: se puede reemplazar por la foto real de la máquina
