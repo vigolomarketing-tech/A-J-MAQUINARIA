@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A&amp;J Maquinaria</title>
+<meta name="claude:search" content="Web de una empresa que intermedia en compra y venta de maquinaria industrial. Tiene una escena 3D con máquinas en movimiento, catálogo por categoría, formulario para ofrecer una máquina usada, verificación técnica, servicios y contacto por WhatsApp. Fondo rojo, blanco y grafito, formas rectas. Sirve como catálogo, tarjeta digital y landing industrial.">
+<meta name="description" content="Compra, venta y verificación técnica de maquinaria industrial nueva y usada.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--rojo:#c9270e;--tinta:#17181b;--claro:#fff;--gris:#eceae6;--suave:#55565a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--claro);color:var(--tinta);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Arial,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:20px;line-height:1.15}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.b{padding:clamp(56px,8vw,112px) max(5vw,16px)}.b>*{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;background:var(--tinta);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--tinta)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--tinta)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 max(5vw,16px);color:#fff;transition:background .25s}
+header.on{background:var(--tinta)}
+header b{font:700 20px "Chakra Petch",Arial,sans-serif}header>a{text-decoration:none}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:700px){nav a:not(:last-child){display:none}}
+#inicio{height:420vh;background:var(--rojo);color:#fff}
+.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#escena{position:absolute;inset:0;width:100%;height:100%}
+.paso{position:absolute;left:max(5vw,16px);top:clamp(92px,17vh,190px);width:min(430px,calc(100% - 32px));opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s;pointer-events:none}
+.paso.on{opacity:1;transform:none;pointer-events:auto}
+.paso h1,.paso h2{font-size:clamp(34px,5.4vw,60px)}.paso p{margin:14px 0 22px;font-size:18px;line-height:1.4;max-width:34ch}
+.marcas{position:absolute;left:max(5vw,16px);bottom:26px;display:flex;gap:6px}.marcas i{width:42px;height:4px;background:#ffffff55}.marcas i.on{background:#fff}
+@media(max-width:700px){.paso{top:84px}.paso p{font-size:16px;margin:10px 0 16px}}
+</style>
+<header id="cab"><a href="#inicio"><b data-n></b></a><nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#vender">Vender</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
+
+<main>
+<section id="inicio">
+  <div class="fija">
+    <canvas id="escena" role="img" aria-label="Máquinas industriales en 3D trabajando: pantógrafo láser, plegadora, guillotina y compresor"></canvas>
+    <div class="paso on"><h1>Maquinaria industrial, nueva y usada</h1><p>Compra, venta y asesoramiento para fábricas, talleres y metalúrgicas.</p><a class="btn" href="#catalogo">Ver catálogo</a></div>
+    <div class="paso"><h2>Comprá la máquina justa</h2><p>Nos decís qué producís. Buscamos el equipo y te acompañamos hasta cerrar.</p><a class="btn" data-w="Hola, estoy buscando una máquina para mi empresa.">Busco una máquina</a></div>
+    <div class="paso"><h2>Vendé la que ya no usás</h2><p>La relevamos, la publicamos y buscamos compradores.</p><a class="btn" href="#vender">Quiero vender</a></div>
+    <div class="paso"><h2>Verificá antes de pagar</h2><p>Un técnico especializado revisa el equipo usado antes de la operación.</p><a class="btn" data-w="Hola, quiero coordinar la verificación técnica de una máquina.">Pedir verificación</a></div>
+    <div class="marcas" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<style>
+#catalogo h2{margin-bottom:clamp(24px,4vw,44px)}
+#grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#grilla a{background:var(--gris);text-decoration:none;display:flex;flex-direction:column;transition:background .25s,color .25s}
+#grilla img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+#grilla span{display:block;overflow:hidden}
+#grilla div{padding:4px 18px 20px}#grilla p{margin-top:6px;color:var(--suave);font-size:15px;line-height:1.35}
+#grilla a:hover{background:var(--rojo);color:#fff}#grilla a:hover p{color:#fff}#grilla a:hover img{transform:scale(1.06)}
+#grilla a.otra{background:var(--rojo);color:#fff;justify-content:flex-end}#grilla .otra p{color:#fff}#grilla .otra h3{font-size:clamp(22px,2.6vw,34px)}
+#grilla a.otra:hover{background:var(--tinta)}
+.nota{margin-top:14px;font-size:14px;color:var(--suave)}
+@media(max-width:900px){#grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#grilla div{padding:0 12px 16px}#grilla h3{font-size:17px}#grilla p{font-size:14px}}
+</style>
+<section class="b" id="catalogo">
+  <h2>Tocá una máquina y pedí cotización</h2>
+  <div id="grilla"></div>
+  <p class="nota">Imágenes ilustrativas. Disponibilidad, precio y condiciones se confirman en cada consulta.</p>
+</section>
+
+<style>
+#vender{background:var(--tinta);color:#fff}
+#vender>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+#vender ol{list-style:none;padding:0;margin:32px 0 0}#vender li{padding:18px 0;border-top:1px solid #ffffff2e}#vender li p{color:#c9cacd;margin-top:4px}
+form{background:#fff;color:var(--tinta);padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+label{font-weight:600;display:grid;gap:6px}
+input,select{font:16px Archivo,Arial,sans-serif;height:52px;border:1px solid #8b8c90;border-radius:0;padding:0 14px;background:#fff;color:var(--tinta);width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--rojo);outline-offset:0;box-shadow:none}
+form .btn{background:var(--rojo)}form .btn:hover{background:var(--tinta);color:#fff}
+form .nota{margin:0}
+@media(max-width:800px){#vender>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="b" id="vender"><div>
+  <div>
+    <h2>Tu máquina parada vale plata</h2>
+    <ol>
+      <li><h3>Relevamos</h3><p>Datos técnicos, estado y fotos del equipo.</p></li>
+      <li><h3>Publicamos</h3><p>Lo ofrecemos a empresas que buscan esa máquina.</p></li>
+      <li><h3>Coordinamos</h3><p>Consultas, visitas y trato con el comprador.</p></li>
+      <li><h3>Cerramos</h3><p>Comisión acordada de antemano, por venta concretada.</p></li>
+    </ol>
+  </div>
+  <form id="fv">
+    <h3>Contanos qué tenés</h3>
+    <label for="v-maq">Máquina<select id="v-maq"></select></label>
+    <label for="v-marca">Marca y modelo<input id="v-marca" autocomplete="off"></label>
+    <label for="v-anio">Año aproximado<input id="v-anio" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <label for="v-zona">Dónde está<input id="v-zona" autocomplete="off"></label>
+    <a class="btn" id="v-ir">Enviar por WhatsApp</a>
+    <p class="nota">Se abre WhatsApp con el mensaje armado. Ahí podés sumar las fotos.</p>
+  </form>
+</div></section>
+
+<style>
+#servicios>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,4vw,44px);border-top:2px solid var(--tinta)}
+#servicios a{text-decoration:none;padding:26px 22px 34px 0;border-bottom:1px solid #c9c7c2;transition:background .2s,padding .2s,color .2s}
+#servicios a:hover{background:var(--rojo);color:#fff;padding-left:18px}#servicios p{color:var(--suave);margin-top:8px;max-width:32ch}#servicios a:hover p{color:#fff}
+@media(max-width:900px){#servicios>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#servicios>div{grid-template-columns:minmax(0,1fr)}#servicios a{padding:18px 0}}
+</style>
+<section class="b" id="servicios">
+  <h2>Y después, que no pare</h2>
+  <div id="serv"></div>
+</section>
+
+<style>
+#parque{background:var(--gris)}
+#parque>p{font-size:19px;margin-top:18px}
+#parque>p span{display:block;max-width:58ch}
+#parque>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:36px auto}
+#parque>div>div{background:#fff;padding:26px 24px 32px}#parque h3{font-size:24px}#parque div p{margin-top:10px;color:var(--suave)}
+@media(max-width:800px){#parque>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="b" id="parque">
+  <h2>Propuesta para el Parque Industrial de Burzaco</h2>
+  <p><span>Que las empresas del parque se compren, se vendan y se resuelvan entre ellas, con alguien que se ocupe de conectarlas.</span></p>
+  <div>
+    <div><h3>Relevar</h3><p>Visitamos cada empresa y anotamos qué máquina necesita y cuál tiene sin uso.</p></div>
+    <div><h3>Conectar</h3><p>Armamos una cartera y la ofrecemos primero dentro del parque.</p></div>
+    <div><h3>Sostener</h3><p>Verificación, instalación y mantenimiento con técnicos del rubro.</p></div>
+  </div>
+  <a class="btn" data-w="Hola, soy de una empresa del Parque Industrial de Burzaco y quiero coordinar una visita.">Coordinar una visita</a>
+</section>
+
+<style>
+#contacto{background:var(--rojo);color:#fff}
+#contacto h2{font-size:clamp(38px,8vw,92px)}
+#contacto>div{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:32px}
+#contacto p{font-size:18px}#copiar{background:transparent;box-shadow:inset 0 0 0 2px #fff}#copiar:hover{background:#fff}
+footer{background:var(--tinta);color:#c9cacd;padding:24px max(5vw,16px) 96px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+#wa{position:fixed;right:18px;bottom:18px;z-index:8;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0005}
+#wa svg{width:34px;fill:#fff}
+</style>
+<section class="b" id="contacto">
+  <h2>¿Comprás o vendés una máquina?</h2>
+  <div><a class="btn" data-w="Hola, los contacto desde la web.">Escribir por WhatsApp</a><button class="btn" id="copiar" type="button">Copiar número</button><p><span id="tel"></span><br><span id="zona"></span></p></div>
+</section>
+</main>
+<footer><span data-n></span><a href="https://vigolowebstudio.com">Web hecha por Vigolo Web Studio</a></footer>
+<a id="wa" data-w="Hola, los contacto desde la web." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script src="data.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const wa = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+  document.title = CONFIG.nombre;
+  $$('[data-n]').forEach(e => e.textContent = CONFIG.nombre);
+  $$('[data-w]').forEach(e => e.href = wa(e.dataset.w));
+  $('#tel').textContent = CONFIG.whatsappVisible; $('#zona').textContent = CONFIG.zona;
+  if (!CONFIG.mostrarParque) $('#parque').remove();
+  $('#grilla').innerHTML = CONFIG.catalogo.map(c => `<a href="${wa(`Hola, quiero cotizar: ${c.nombre}.\nMis datos (${c.cotizar}): `)}"><span><img src="${c.foto || `img/${c.id}.webp`}" width="640" height="640" loading="lazy" alt="${c.nombre}"></span><div><h3>${c.nombre}</h3><p>${c.uso}</p></div></a>`).join('')
+    + `<a class="otra" href="${wa('Hola, busco una máquina que no está en el catálogo: ')}"><div><h3>¿Buscás otra?</h3><p>Decinos cuál y la rastreamos.</p></div></a>`;
+  $('#serv').innerHTML = CONFIG.servicios.map(([a, b]) => `<a href="${wa(`Hola, necesito: ${a}.`)}"><h3>${a}</h3><p>${b}</p></a>`).join('');
+  $('#v-maq').innerHTML = [...CONFIG.catalogo.map(c => c.nombre), 'Otra'].map(n => `<option>${n}</option>`).join('');
+
+  const campos = ['v-maq', 'v-marca', 'v-anio', 'v-zona'].map(i => document.getElementById(i));
+  const estado = () => campos.map(c => c.value);
+  const armar = () => { const [q, mm, a, z] = estado(); $('#v-ir').href = wa(['Hola, quiero vender una máquina.', `Máquina: ${q}`, mm && `Marca y modelo: ${mm}`, a && `Año: ${a}`, z && `Ubicación: ${z}`].filter(Boolean).join('\n')); };
+  $('#fv').addEventListener('input', armar);
+  $('#fv').addEventListener('submit', e => { e.preventDefault(); $('#v-ir').click(); });
+  armar();
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({ v: estado() }));
+  hot?.ready?.(d => { d?.v?.forEach((x, i) => { if (campos[i] && x) campos[i].value = x; }); armar(); });
+
+  $('#copiar').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('+' + CONFIG.whatsapp); b.textContent = 'Número copiado'; } catch { b.textContent = CONFIG.whatsappVisible; } });
+
+  const sec = $('#inicio'), pasos = $$('.paso'), marcas = $$('.marcas i');
+  window.avance = () => Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight)));
+  const alScroll = () => { const i = Math.round(avance() * 3); pasos.forEach((p, k) => { p.classList.toggle('on', k === i); p.inert = k !== i; }); marcas.forEach((p, k) => p.classList.toggle('on', k === i)); $('#cab').classList.toggle('on', sec.getBoundingClientRect().bottom < 64); };
+  addEventListener('scroll', alScroll, { passive: true }); alScroll();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="maquinas.js"></script>
+<script>
+{
+  const T = THREE, cv = document.getElementById('escena'), ROJO = 0xc9270e;
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+  const s = new T.Scene(); s.background = new T.Color(ROJO); s.fog = new T.Fog(new T.Color(ROJO).convertSRGBToLinear(), 15, 30);
+  const cam = new T.PerspectiveCamera(32, 1, .1, 60);
+  s.add(new T.HemisphereLight(0xffffff, 0xb0553f, .62));
+  const sol = new T.DirectionalLight(0xffffff, .95); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 3; sol.shadow.bias = -.0006; sol.shadow.normalBias = .03;
+  Object.assign(sol.shadow.camera, { left: -8, right: 8, top: 7, bottom: -5, near: 1, far: 30 }); s.add(sol, sol.target);
+  // piso: solo recibe la sombra, así el fondo rojo queda plano
+  const piso = new T.Mesh(new T.PlaneGeometry(120, 60), new T.ShadowMaterial({ opacity: .34 })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; s.add(piso);
+  const SEP = 15, est = ['laser', 'plegadora', 'guillotina', 'compresor'].map((n, i) => { const g = MAQ[n](); g.position.x = i * SEP; s.add(g); return g; });
+  est[3].scale.setScalar(1.25);
+  // marco que recorre el equipo en la estación de verificación
+  const marco = new T.Mesh(new T.BoxGeometry(.05, 4.3, 2.6), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .3, depthWrite: false })); s.add(marco);
+  const giros = [-.5, .42, -.42, .5], alt = [3.9, 2.6, 2.9, 2.3], cy = [1, 1.8, 1.5, 1.7], tam = [8.6, 6.4, 7.2, 5.6];
+  const suave = x => x * x * (3 - 2 * x), mez = (a, f, k) => { const i = Math.min(2, Math.floor(f)), q = f - i; return a[i] + (a[i + 1] - a[i]) * k(q); };
+  let W = 0, H = 0, pv = 0, mx = 0, my = 0, visible = true, ult = -1;
+  const medir = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w !== W || h !== H) { W = w; H = h; r.setSize(w, h, false); cam.aspect = w / h; ult = -1; } };
+  const pintar = (t, p) => {
+    medir(); const f = p * 3, x = mez([0, SEP, 2 * SEP, 3 * SEP], f, q => suave(suave(q))), g = mez(giros, f, suave) + mx * .1, a = mez(alt, f, suave) - my * .4, c = mez(cy, f, suave), z = mez(tam, f, suave);
+    const ancho = cam.aspect > 1.05, tg = Math.tan(cam.fov * Math.PI / 360);
+    const d = Math.max(z / (2 * tg * cam.aspect * (ancho ? .6 : .9)), 9);
+    cam.position.set(x + Math.sin(g) * d, c + a * d / 11, Math.cos(g) * d); cam.lookAt(x, c, 0);
+    s.fog.near = d + 5; s.fog.far = d + 20;
+    // el texto va a la izquierda (o arriba en el celular) y la máquina ocupa el resto
+    cam.setViewOffset(W, H, ancho ? -W * .19 : 0, ancho ? -H * .05 : -H * .14, W, H);
+    sol.position.set(x - 5, 11, 7); sol.target.position.set(x, 0, 0);
+    est.forEach((e, i) => { e.visible = Math.abs(e.position.x - x) < 13; if (e.visible) e.tick(t); });
+    marco.visible = est[3].visible; marco.position.set(3 * SEP + Math.sin(t * .9) * 2.7, 2.15, 0);
+    r.render(s, cam);
+  };
+  window.pintar = pintar;
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+  if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  const loop = ms => {
+    if (window.PAUSA) return;
+    requestAnimationFrame(loop); if (!visible) return;
+    const o = avance(); pv += (o - pv) * (quieto ? 1 : .14);
+    if (quieto) { medir(); if (o !== ult) { pintar(9, o); ult = o; } } else pintar(ms / 1000 + 5, pv);
+  };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
